@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Özel Bilgilendirme Erişimi</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:KardarGovde;font-weight:400;src:local("AvenirNext-Regular"),local("Avenir Next"),local("Helvetica Neue")}
+@font-face{font-family:KardarGovde;font-weight:600;src:local("AvenirNext-DemiBold"),local("Avenir Next Demi Bold"),local("HelveticaNeue-Bold")}
+@font-face{font-family:KardarGovde;font-weight:700;src:local("AvenirNext-Bold"),local("Avenir Next Bold"),local("HelveticaNeue-Bold")}
+@font-face{font-family:KardarBaslik;font-weight:400;src:local("Iowan Old Style"),local("Charter"),local("Palatino"),local("Georgia")}
+
+:root{
+  color-scheme:light dark;
+  --bg:#f7f3ea;
+  --surface:#fbf8f1;
+  --surface2:#f2ecdf;
+  --fg:#1e1913;
+  --muted:#4a4138;
+  --line:#c8beac;
+  --strong:#8a7d6a;
+  --accent:#7b2d26;
+  --accent-hover:#5f211b;
+  --accent-fg:#fbf8f1;
+  --soft:#f3e3da;
+  --err:#9b2226;
+  --errbg:#fdecec;
+  --errline:#e0a8a8;
+  --shadow:0 18px 46px rgba(43,38,32,.11),0 4px 12px rgba(43,38,32,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#1c1814;
+    --surface:#24201b;
+    --surface2:#2f2a23;
+    --fg:#efe8dc;
+    --muted:#cbbfb0;
+    --line:#5c5246;
+    --strong:#9d8e7e;
+    --accent:#f0a99a;
+    --accent-hover:#f5bfb4;
+    --accent-fg:#1c1814;
+    --soft:#3a211d;
+    --err:#ffb4ab;
+    --errbg:#3e1c1a;
+    --errline:#8f3e3a;
+    --shadow:0 20px 50px rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1c1814;
+  --surface:#24201b;
+  --surface2:#2f2a23;
+  --fg:#efe8dc;
+  --muted:#cbbfb0;
+  --line:#5c5246;
+  --strong:#9d8e7e;
+  --accent:#f0a99a;
+  --accent-hover:#f5bfb4;
+  --accent-fg:#1c1814;
+  --soft:#3a211d;
+  --err:#ffb4ab;
+  --errbg:#3e1c1a;
+  --errline:#8f3e3a;
+  --shadow:0 20px 50px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;padding:0;min-height:100%;
+  background:radial-gradient(ellipse at 50% 14%, rgba(239,223,206,.75) 0%, var(--bg) 68%);
+  color:var(--fg);
+  font:15px/1.6 KardarGovde,"Avenir Next","Helvetica Neue",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+:root[data-theme="dark"] body{
+  background:radial-gradient(ellipse at 50% 14%, rgba(57,38,31,.75) 0%, var(--bg) 68%);
+}
+.gate-wrap{
+  min-height:100dvh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px 16px;
+}
+.gate-card{
+  width:100%;
+  max-width:440px;
+  border-radius:20px;
+  padding:32px 28px 26px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.gate-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.gate-firm{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.theme-mini{
+  border:1px solid var(--line);
+  background:var(--surface2);
+  color:var(--fg);
+  border-radius:999px;
+  padding:5px 12px;
+  font-size:12px;
+  white-space:nowrap;
+  flex-shrink:0;
+  min-height:32px;
+  cursor:pointer;
+}
+.theme-mini:hover{border-color:var(--strong)}
+.gate-title{
+  margin:0;
+  font-family:KardarBaslik,"Iowan Old Style","Charter","Palatino",Georgia,serif;
+  font-size:25px;
+  line-height:1.22;
+  font-weight:400;
+  color:var(--fg);
+}
+.gate-sub{
+  margin:0;
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.56;
+}
+.gate-form{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.gate-label{
+  display:block;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--fg);
+  margin-bottom:5px;
+}
+.pw-row{
+  position:relative;
+  display:flex;
+  align-items:center;
+}
+.gate-input{
+  width:100%;
+  min-height:46px;
+  padding:10px 76px 10px 14px;
+  border:1.5px solid var(--strong);
+  border-radius:11px;
+  background:var(--bg);
+  color:var(--fg);
+  font-size:16px;
+  letter-spacing:.06em;
+  outline:none;
+}
+.gate-input::placeholder{color:var(--muted);opacity:.92}
+.gate-input:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--soft);
+}
+.pw-toggle{
+  position:absolute;
+  right:6px;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:600;
+  min-height:40px;
+  padding:8px 10px;
+  cursor:pointer;
+  border-radius:8px;
+}
+.pw-toggle:hover{color:var(--fg);background:var(--surface2)}
+.gate-hint{
+  margin:-4px 0 0;
+  font-size:12.5px;
+  color:var(--muted);
+}
+.gate-err{
+  display:none;
+  padding:10px 12px;
+  border-radius:10px;
+  background:var(--errbg);
+  border:1px solid var(--errline);
+  color:var(--err);
+  font-size:13.2px;
+  font-weight:600;
+}
+.gate-err.show{display:block}
+.gate-btn{
+  min-height:46px;
+  border:0;
+  border-radius:11px;
+  background:var(--accent);
+  color:var(--accent-fg);
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  transition:background-color .15s ease, opacity .15s ease;
+}
+.gate-btn:hover:not(:disabled){background:var(--accent-hover)}
+.gate-btn:disabled{opacity:.65;cursor:wait}
+.gate-foot{
+  margin:2px 0 0;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.5;
+}
+</style>
+</head>
+<body>
+<div class="gate-wrap">
+  <main class="gate-card" aria-labelledby="gateTitle">
+    <div class="gate-top">
+      <div class="gate-firm">KARDAR Avukatlık&#160;&#160;|&#160;&#160;Av. Yasin KÜÇÜKATEŞ</div>
+      <button type="button" id="gateThemeBtn" class="theme-mini" aria-label="Temayı değiştir">Koyu Tema</button>
+    </div>
+    <div>
+      <h1 id="gateTitle" class="gate-title">Özel Bilgilendirme Erişimi</h1>
+      <p class="gate-sub">Bu bilgilendirme belgesi yalnızca ilgili müvekkilin incelemesine açıktır. Devam etmek için size iletilen erişim şifresini giriniz.</p>
+    </div>
+    <form id="gateForm" class="gate-form" autocomplete="off">
+      <div>
+        <label class="gate-label" for="pwInput">Erişim Şifresi</label>
+        <div class="pw-row">
+          <input id="pwInput" class="gate-input" type="password" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Erişim şifresini giriniz" required>
+          <button type="button" id="pwToggle" class="pw-toggle" aria-label="Şifreyi göster veya gizle">Göster</button>
+        </div>
+      </div>
+      <p class="gate-hint">Büyük ve küçük harf ayrımı yapılmaz.</p>
+      <div id="gateErr" class="gate-err" role="alert"></div>
+      <button id="gateBtn" class="gate-btn" type="submit">Belgeyi Aç</button>
+    </form>
+    <p class="gate-foot">Belge içeriği tarayıcınızda uçtan uca AES&#8209;256&#8209;GCM (PBKDF2 600.000) ile çözülür; şifre hiçbir sunucuya iletilmez.</p>
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var THEME_KEY = "kardar_doc_theme";
+  var SES_AES = "krd_ses_aes_v1";
+  var SES_SALT = "krd_ses_salt_v1";
+  var themeBtn = document.getElementById("gateThemeBtn");
+
+  function sysDark(){
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function syncTheme(){
+    var s = null;
+    try{ s = localStorage.getItem(THEME_KEY); }catch(e){}
+    var mode = (s === "light" || s === "dark") ? s : (sysDark() ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", mode);
+    themeBtn.textContent = mode === "dark" ? "Açık Tema" : "Koyu Tema";
+  }
+  syncTheme();
+  themeBtn.addEventListener("click", function(){
+    var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    var next = cur === "dark" ? "light" : "dark";
+    try{ localStorage.setItem(THEME_KEY, next); }catch(e){}
+    syncTheme();
+  });
+
+  var pwInput = document.getElementById("pwInput");
+  var pwToggle = document.getElementById("pwToggle");
+  var gateForm = document.getElementById("gateForm");
+  var gateBtn = document.getElementById("gateBtn");
+  var gateErr = document.getElementById("gateErr");
+
+  pwToggle.addEventListener("click", function(){
+    var isPw = pwInput.type === "password";
+    pwInput.type = isPw ? "text" : "password";
+    pwToggle.textContent = isPw ? "Gizle" : "Göster";
+  });
+
+  function normPw(s){
+    return String(s || "").trim().replace(/\s+/g, "").replace(/[İıIi]/g, "I").toUpperCase();
+  }
+  function bytesToHex(arr){
+    return Array.from(arr, function(b){ return b.toString(16).padStart(2, "0"); }).join("");
+  }
+  function bytesToB64(arr){
+    var bin = "";
+    for(var i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]);
+    return btoa(bin);
+  }
+  function b64ToBytes(b64){
+    var bin = atob(b64);
+    var out = new Uint8Array(bin.length);
+    for(var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  async function deriveKey(pwNorm, salt, iterations){
+    var base = await window.crypto.subtle.importKey(
+      "raw", new TextEncoder().encode(pwNorm), { name: "PBKDF2" }, false, ["deriveKey"]
+    );
+    return window.crypto.subtle.deriveKey(
+      { name: "PBKDF2", salt: salt, iterations: iterations, hash: "SHA-256" },
+      base,
+      { name: "AES-GCM", length: 256 },
+      true,
+      ["decrypt"]
+    );
+  }
+
+  async function unlockWith(rawPassword, preKey, expectedSaltHex){
+    if(!window.crypto || !window.crypto.subtle){
+      throw new Error("Tarayıcınız güvenli şifre çözme (Web Crypto) özelliğini desteklemiyor; lütfen güncel Chrome veya Safari ile açınız.");
+    }
+    var resp = await fetch("assets/belge.enc", { cache: "no-store" });
+    if(!resp.ok) throw new Error("Şifreli belge paketi yüklenemedi.");
+    var buf = await resp.arrayBuffer();
+    var bytes = new Uint8Array(buf);
+    if(bytes.length < 52 || String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]) !== "KRD1"){
+      throw new Error("Belge paket biçimi geçersiz.");
+    }
+    var dv = new DataView(buf);
+    var iterations = dv.getUint32(4, false);
+    var salt = bytes.slice(8, 24);
+    var saltHex = bytesToHex(salt);
+    var iv = bytes.slice(24, 36);
+    var ct = bytes.slice(36);
+    if(expectedSaltHex && expectedSaltHex !== saltHex){
+      throw new Error("Oturum anahtarı güncellenmiş; lütfen şifreyi yeniden giriniz.");
+    }
+    var key = preKey || await deriveKey(normPw(rawPassword), salt, iterations);
+    var plainBuf;
+    try{
+      plainBuf = await window.crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, ct);
+    }catch(e){
+      throw new Error("Şifre doğrulanamadı. Lütfen büyük ve küçük harf ayrımı olmaksızın yeniden deneyiniz.");
+    }
+    try{
+      var rawKey = new Uint8Array(await window.crypto.subtle.exportKey("raw", key));
+      sessionStorage.setItem(SES_AES, bytesToB64(rawKey));
+      sessionStorage.setItem(SES_SALT, saltHex);
+    }catch(e){}
+    var html = new TextDecoder("utf-8").decode(plainBuf);
+    document.open("text/html", "replace");
+    document.write(html);
+    document.close();
+  }
+
+  function showErr(msg){
+    gateErr.textContent = msg;
+    gateErr.classList.add("show");
+  }
+  function clearErr(){
+    gateErr.textContent = "";
+    gateErr.classList.remove("show");
+  }
+
+  gateForm.addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    clearErr();
+    var val = pwInput.value;
+    if(!val.trim()){
+      showErr("Lütfen erişim şifresini giriniz.");
+      return;
+    }
+    gateBtn.disabled = true;
+    gateBtn.textContent = "Doğrulanıyor...";
+    try{
+      await unlockWith(val, null, null);
+    }catch(err){
+      showErr(err && err.message ? err.message : "Belge açılamadı.");
+      gateBtn.disabled = false;
+      gateBtn.textContent = "Belgeyi Aç";
+      pwInput.focus();
+      pwInput.select();
+    }
+  });
+
+  (async function tryResume(){
+    try{
+      var b64 = sessionStorage.getItem(SES_AES);
+      var sHex = sessionStorage.getItem(SES_SALT);
+      if(!b64 || !sHex || !window.crypto || !window.crypto.subtle) return;
+      gateBtn.disabled = true;
+      gateBtn.textContent = "Oturum açılıyor...";
+      var key = await window.crypto.subtle.importKey(
+        "raw", b64ToBytes(b64), { name: "AES-GCM" }, true, ["decrypt"]
+      );
+      await unlockWith(null, key, sHex);
+    }catch(e){
+      try{ sessionStorage.removeItem(SES_AES); sessionStorage.removeItem(SES_SALT); }catch(e2){}
+      gateBtn.disabled = false;
+      gateBtn.textContent = "Belgeyi Aç";
+    }
+  })();
+})();
+</script>
+</body>
+</html>
